@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>د. غصون ناصر حليم | المنصة الأكاديمية والبحثية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --royal-purple: #2B1040;
+      --deep-purple: #1D0A2E;
+      --soft-purple: #4A2368;
+      --luxury-gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --rose-pink: #E8B4C4;
+      --rose-soft: #FDF2F5;
+      --bg-cream: #FAF7FB;
+      --text-dark: #251335;
+      --text-muted: #655273;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--deep-purple) 0%, var(--royal-purple) 55%, var(--soft-purple) 100%);
+      color: var(--white);
+      padding: 4.5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      border-bottom: 4px solid var(--luxury-gold);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(232,180,196,0.22) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--luxury-gold);
+      padding: 0.35rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+    }
+
+    header h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; margin-bottom: 0.35rem; color: var(--white); }
+
+    .en-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      color: var(--rose-pink);
+      letter-spacing: 1px;
+      margin-bottom: 1.3rem;
+    }
+
+    .subtitle { font-size: 1.1rem; color: var(--gold-light); font-weight: 600; margin-bottom: 1.5rem; }
+
+    .bio {
+      max-width: 820px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 180, 196, 0.35);
+      padding: 1.6rem 1.8rem;
+      border-radius: 18px;
+      font-size: 1rem;
+      color: #F6EEF8;
+      text-align: justify;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin: -2rem auto 3rem;
+      padding: 0 1.2rem;
+      max-width: 1120px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .highlight-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(43, 16, 64, 0.09);
+      border-top: 3px solid var(--luxury-gold);
+      transition: transform 0.25s ease;
+    }
+
+    .highlight-card:hover { transform: translateY(-4px); }
+    .highlight-card h3 { color: var(--royal-purple); font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .highlight-card p { color: var(--text-muted); font-size: 0.88rem; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 0 1.2rem 4rem; }
+
+    .section-title { text-align: center; margin-bottom: 2rem; }
+    .section-title h2 {
+      font-size: 1.9rem;
+      color: var(--royal-purple);
+      font-weight: 800;
+      display: inline-block;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 75px; height: 3px;
+      background: linear-gradient(90deg, var(--rose-pink), var(--luxury-gold), var(--royal-purple));
+      border-radius: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      background: var(--white);
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(43, 16, 64, 0.05);
+      border: 1px solid rgba(232, 180, 196, 0.45);
+    }
+
+    .search-box { flex: 1 1 260px; }
+    .search-box input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid #E2D6E9;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--luxury-gold); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      background: var(--rose-soft);
+      color: var(--royal-purple);
+      border: 1px solid rgba(232, 180, 196, 0.7);
+      padding: 0.5rem 1.05rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.25s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--royal-purple);
+      color: var(--gold-light);
+      border-color: var(--luxury-gold);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: 0 8px 24px rgba(43, 16, 64, 0.06);
+      border: 1px solid rgba(232, 180, 196, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 32px rgba(43, 16, 64, 0.12);
+      border-color: var(--luxury-gold);
+    }
+
+    .card-header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--rose-soft);
+      color: var(--royal-purple);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 50px;
+      border: 1px solid var(--rose-pink);
+    }
+
+    .card-year { font-size: 0.85rem; color: #9A7B2C; font-weight: 700; }
+
+    .card h3 { font-size: 1.15rem; color: var(--royal-purple); margin-bottom: 0.55rem; line-height: 1.5; }
+    .card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.85rem; }
+    .card-extra { font-size: 0.86rem; color: #4A2368; background: #FBF6FC; padding: 0.6rem 0.8rem; border-radius: 10px; border-right: 3px solid var(--luxury-gold); margin-bottom: 0.9rem; }
+
+    .card-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: auto; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--royal-purple), var(--soft-purple));
+      color: var(--gold-light);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--luxury-gold);
+    }
+
+    .btn-secondary {
+      background: var(--rose-soft);
+      color: var(--royal-purple);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--rose-pink);
+    }
+
+    .btn-doi {
+      background: #FFF9E6;
+      color: #7D6217;
+      text-decoration: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--luxury-gold);
+    }
+
+    .status-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 2.5rem;
+      font-size: 1.05rem;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px dashed var(--rose-pink);
+    }
+
+    footer {
+      background: var(--deep-purple);
+      color: var(--rose-pink);
+      text-align: center;
+      padding: 2rem 1.2rem;
+      border-top: 3px solid var(--luxury-gold);
+      font-size: 0.92rem;
+    }
+    footer strong { color: var(--gold-light); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge">جامعة الشطرة • Ph.D. in Finance</div>
+      <h1>د. غصون ناصر حليم</h1>
+      <div class="en-name">Dr. Ghusoon Nasser Halim</div>
+      <div class="subtitle">تدريسية وباحثة أكاديمية | مقوّم إحصائي ومالي واقتصادي</div>
+      <div class="bio">
+        تدريسية وباحثة أكاديمية في جامعة الشطرة، حاصلة على شهادة الدكتوراه في العلوم المالية (Ph.D. in Finance) من جامعة الكوفة. تتولى تدريس كافة المواد المتعلقة بعلوم الإدارة والاقتصاد، إلى جانب تدريس مادة الإحصاء الطبي وتبسيط المفاهيم الإحصائية والرياضية للطلبة. كما تعمل مقوماً إحصائياً ومالياً واقتصادياً للأبحاث والدراسات العلمية، ولها نشاط واسع في التأليف الأكاديمي ونشر البحوث العلمية، فضلاً عن إعداد المقررات الدراسية والمشاركة الفاعلة في المؤتمرات العلمية الدولية.
+      </div>
+    </div>
+  </header>
+
+  <section class="highlights">
+    <div class="highlight-card">
+      <h3>العلوم المالية والمصرفية</h3>
+      <p>دكتوراه من جامعة الكوفة</p>
+    </div>
+    <div class="highlight-card">
+      <h3>الإدارة والاقتصاد</h3>
+      <p>تدريس وإعداد المقررات الجامعية</p>
+    </div>
+    <div class="highlight-card">
+      <h3>الإحصاء الطبي والرياضي</h3>
+      <p>تبسيط المفاهيم للطلبة والباحثين</p>
+    </div>
+    <div class="highlight-card">
+      <h3>التقويم العلمي</h3>
+      <p>تحكيم إحصائي ومالي واقتصادي</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-title">
+      <h2>المكتبة العلمية والأنشطة الأكاديمية</h2>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن بحث، كتاب، مؤتمر، دورة، أو كتاب شكر...">
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="research">بحوث علمية</button>
+        <button class="filter-btn" data-filter="book">كتب ومؤلفات</button>
+        <button class="filter-btn" data-filter="course">مقررات ومحاضرات</button>
+        <button class="filter-btn" data-filter="conference">المؤتمرات</button>
+        <button class="filter-btn" data-filter="training">الدورات</button>
+        <button class="filter-btn" data-filter="thanks">كتب الشكر</button>
+      </div>
+    </div>
+
+    <div class="grid" id="worksGrid">
+      <div class="status-msg">جارٍ تحميل البيانات من الجداول تلقائياً...</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 جميع الحقوق محفوظة — <strong>د. غصون ناصر حليم (Dr. Ghusoon Nasser Halim)</strong></p>
+    <p>جامعة الشطرة | المنصة الأكاديمية الشخصية</p>
+  </footer>
+
+  <script>
+    const SHEET_SOURCES = [
+      {
+        key: 'research',
+        label: 'بحث علمي',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTty_tHkF0Hs2o6i-3Eer4j8d5Y3JQAhvMExQMEXC40gtLbC9fXrXxH6vrPKEpulJgd_Ow_tD99unll/pub?gid=0&single=true&output=csv'
+      },
+      {
+        key: 'book',
+        label: 'كتاب أكاديمي',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTty_tHkF0Hs2o6i-3Eer4j8d5Y3JQAhvMExQMEXC40gtLbC9fXrXxH6vrPKEpulJgd_Ow_tD99unll/pub?gid=1&single=true&output=csv'
+      },
+      {
+        key: 'course',
+        label: 'مقرر دراسي',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTty_tHkF0Hs2o6i-3Eer4j8d5Y3JQAhvMExQMEXC40gtLbC9fXrXxH6vrPKEpulJgd_Ow_tD99unll/pub?gid=2&single=true&output=csv'
+      },
+      {
+        key: 'conference',
+        label: 'مؤتمر علمي',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTty_tHkF0Hs2o6i-3Eer4j8d5Y3JQAhvMExQMEXC40gtLbC9fXrXxH6vrPKEpulJgd_Ow_tD99unll/pub?gid=3&single=true&output=csv'
+      },
+      {
+        key: 'training',
+        label: 'دورة تدريبية',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTty_tHkF0Hs2o6i-3Eer4j8d5Y3JQAhvMExQMEXC40gtLbC9fXrXxH6vrPKEpulJgd_Ow_tD99unll/pub?gid=4&single=true&output=csv'
+      },
+      {
+        key: 'thanks',
+        label: 'كتاب شكر وتقدير',
+        url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTty_tHkF0Hs2o6i-3Eer4j8d5Y3JQAhvMExQMEXC40gtLbC9fXrXxH6vrPKEpulJgd_Ow_tD99unll/pub?gid=5&single=true&output=csv'
+      }
+    ];
+
+    const worksGrid = document.getElementById('worksGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    let allItems = [];
+    let currentFilter = 'all';
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let insideQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"' && insideQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          insideQuotes = !insideQuotes;
+        } else if (ch === ',' && !insideQuotes) {
+          row.push(cell.trim());
+          cell = '';
+        } else if ((ch === '\n' || ch === '\r') && !insideQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(v => v !== '')) rows.push(row);
+      }
+      return rows;
+    }
+
+    function renderItems() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = allItems.filter(item => {
+        const matchesCat = currentFilter === 'all' || item.catKey === currentFilter;
+        const text = `${item.title} ${item.summary} ${item.year} ${item.date} ${item.recommendations}`.toLowerCase();
+        return matchesCat && text.includes(query);
+      });
+
+      worksGrid.innerHTML = '';
+      if (filtered.length === 0) {
+        worksGrid.innerHTML = '<div class="status-msg">لا توجد نتائج مطابقة لهذا القسم أو البحث حالياً.</div>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const metaDate = [item.year, item.date, item.duration ? `المدة: ${item.duration}` : ''].filter(Boolean).join(' • ');
+
+        let actionsHTML = '';
+        if (item.link && item.link !== '#') {
+          actionsHTML += `<a href="${item.link}" target="_blank" class="btn-primary">قراءة / تحميل الملف</a>`;
+        }
+        if (item.doi && item.doi !== '#') {
+          const doiHref = item.doi.startsWith('http') ? item.doi : `https://doi.org/${item.doi}`;
+          actionsHTML += `<a href="${doiHref}" target="_blank" class="btn-doi">DOI</a>`;
+        }
+        if (item.secondaryLink && item.secondaryLink !== '#') {
+          actionsHTML += `<a href="${item.secondaryLink}" target="_blank" class="btn-secondary">${item.secondaryLabel || 'رابط إضافي'}</a>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="card-header-meta">
+              <span class="card-tag">${item.catLabel}</span>
+              <span class="card-year">${metaDate}</span>
+            </div>
+            <h3>${item.title || 'بدون عنوان'}</h3>
+            ${item.summary ? `<p>${item.summary}</p>` : ''}
+            ${item.recommendations ? `<div class="card-extra"><strong>أهم التوصيات:</strong> ${item.recommendations}</div>` : ''}
+          </div>
+          <div class="card-actions">${actionsHTML}</div>
+        `;
+        worksGrid.appendChild(card);
+      });
+    }
+
+    function parseSheetRows(source, rows) {
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+      const findCol = (keywords) => headers.findIndex(h => keywords.some(k => h.includes(k)));
+
+      const idxYear = findCol(['السنة', 'year']);
+      const idxDate = findCol(['تاريخ']);
+      const idxDuration = findCol(['المدة']);
+      const idxTitle = findCol(['العنوان', 'title']);
+      const idxSummary = findCol(['الملخص', 'التفاصيل', 'summary']);
+      const idxRec = findCol(['التوصيات']);
+      const idxDoi = findCol(['DOI', 'doi']);
+      const idxLink = findCol(['رابط الملف', 'link']);
+      const idxSecLink = findCol(['رابط إضافي', 'secondary_link']);
+      const idxSecLabel = findCol(['وصف الرابط', 'secondary_label']);
+
+      return rows.slice(1).map(r => ({
+        catKey: source.key,
+        catLabel: source.label,
+        year: idxYear >= 0 ? (r[idxYear] || '') : '',
+        date: idxDate >= 0 ? (r[idxDate] || '') : '',
+        duration: idxDuration >= 0 ? (r[idxDuration] || '') : '',
+        title: idxTitle >= 0 ? (r[idxTitle] || '') : (r[2] || r[0] || ''),
+        summary: idxSummary >= 0 ? (r[idxSummary] || '') : '',
+        recommendations: idxRec >= 0 ? (r[idxRec] || '') : '',
+        doi: idxDoi >= 0 ? (r[idxDoi] || '') : '',
+        link: idxLink >= 0 ? (r[idxLink] || '') : '',
+        secondaryLink: idxSecLink >= 0 ? (r[idxSecLink] || '') : '',
+        secondaryLabel: idxSecLabel >= 0 ? (r[idxSecLabel] || '') : ''
+      })).filter(item => item.title.trim() !== '');
+    }
+
+    async function loadAllSheets() {
+      const activeSources = SHEET_SOURCES.filter(s => s.url && s.url.trim() !== '');
+      if (activeSources.length === 0) {
+        worksGrid.innerHTML = '<div class="status-msg">يرجى إضافة روابط CSV للتبويبات داخل SHEET_SOURCES.</div>';
+        return;
+      }
+
+      const results = await Promise.all(activeSources.map(async (source) => {
+        try {
+          const response = await fetch(source.url);
+          if (!response.ok) return [];
+          const csvText = await response.text();
+          return parseSheetRows(source, parseCSV(csvText));
+        } catch (err) {
+          return [];
+        }
+      }));
+
+      allItems = results.flat();
+      renderItems();
+    }
+
+    searchInput.addEventListener('input', renderItems);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderItems();
+      });
+    });
+
+    loadAllSheets();
+  </script>
+</body>
+</html>
