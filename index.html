@@ -548,26 +548,25 @@
 
     loadAllSheets();
   </script>
-  <div id="academic-tabs" style="max-width:820px;margin:24px auto;padding:16px;border:1px solid #dce4ec;border-radius:12px;background:#fff;font-family:Tahoma,Arial,sans-serif;" dir="rtl">
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-    <button type="button" onclick="showTab('email',this)" style="padding:8px 14px;border:1px solid #0f5c8d;background:#0f5c8d;color:#fff;border-radius:8px;cursor:pointer;">البريد الجامعي</button>
-    <button type="button" onclick="showTab('scholar',this)" style="padding:8px 14px;border:1px solid #0f5c8d;background:#fff;color:#0f5c8d;border-radius:8px;cursor:pointer;">Google Scholar</button>
-    <button type="button" onclick="showTab('orcid',this)" style="padding:8px 14px;border:1px solid #0f5c8d;background:#fff;color:#0f5c8d;border-radius:8px;cursor:pointer;">ORCID</button>
-    <button type="button" onclick="showTab('rg',this)" style="padding:8px 14px;border:1px solid #0f5c8d;background:#fff;color:#0f5c8d;border-radius:8px;cursor:pointer;">ResearchGate</button>
-  </div>
-  <div id="tab-email" class="acad-panel"><a href="mailto:ghsswn.nasser@shu.edu.iq">ghsswn.nasser@shu.edu.iq</a></div>
-  <div id="tab-scholar" class="acad-panel" style="display:none;"><a href="https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ" target="_blank" rel="noopener noreferrer">فتح Google Scholar</a></div>
-  <div id="tab-orcid" class="acad-panel" style="display:none;"><a href="https://orcid.org/0009-0007-1784-8410" target="_blank" rel="noopener noreferrer">فتح ORCID</a></div>
-  <div id="tab-rg" class="acad-panel" style="display:none;"><a href="https://www.researchgate.net/profile/Ghusoon-Halim?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">فتح ResearchGate</a></div>
-</div>
-<script>
-function showTab(id, btn) {
-  document.querySelectorAll('#academic-tabs .acad-panel').forEach(p => p.style.display = 'none');
-  document.querySelectorAll('#academic-tabs button').forEach(b => { b.style.background = '#fff'; b.style.color = '#0f5c8d'; });
-  document.getElementById('tab-' + id).style.display = 'block';
-  btn.style.background = '#0f5c8d';
-  btn.style.color = '#fff';
-}
-</script>
+<section id="academic-bio-card" style="max-width:820px;margin:24px auto;padding:22px;border:1px solid #dce4ec;border-radius:14px;background:#fff;color:#251335;font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.8;" dir="rtl">
+  <h2 style="margin:0 0 6px;font-size:1.35rem;">غصون ناصر حليم (Ghusoon Nasser Halim)</h2>
+  <p style="margin:0 0 14px;color:#655273;font-size:0.95rem;">
+    <strong>اللقب العلمي:</strong> مدرس دكتور | <strong>المنصب الإداري:</strong> مسؤول شعبة شؤون التدريسيين – رئاسة جامعة الشطرة
+  </p>
+  <p style="margin:0 0 10px;">
+    تدريسية وباحثة أكاديمية في <strong>كلية الهندسة – قسم الحاسبات والذكاء الاصطناعي</strong>، وتشغل حالياً منصب
+    <strong>مسؤول شعبة شؤون التدريسيين في رئاسة جامعة الشطرة</strong>. حاصلة على شهادة الدكتوراه في العلوم المالية
+    والمصرفية من جامعة الكوفة (2026) والماجستير في العلوم المالية والمصرفية من الجامعة ذاتها (2022).
+  </p>
+  <p style="margin:0 0 10px;">
+    تُدرّس مقرري <strong>الإحصاء والاحتمالية</strong> (المرحلة الثانية – قسم الحاسبات والذكاء الاصطناعي) و<strong>الإحصاء الطبي</strong>
+    (المرحلة الثالثة – قسم الطب الحياتي). وتركز اهتماماتها البحثية على الحوكمة الذكية والتنمية المستدامة، والتقييم المؤسسي
+    وجودة التعليم العالي، والإحصاء التطبيقي ونظرية الاحتمالات، والإدارة المالية والعمل المصرفي، والذكاء الاصطناعي وتطبيقاته المالية والإحصائية.
+  </p>
+  <p style="margin:0;">
+    تشارك في لجان التقييم العلمي (ومنها تقييم 4 بحوث في مؤتمر التقييم المؤسسي بجامعة وارث الأنبياء)، وألّفت كتاب
+    <em>الاستدامة التنظيمية: منظور متكامل</em>، وحصلت على كتب شكر وتقدير من دولة رئيس الوزراء، ومعالي الوزير، ورئيس الجامعة، ومساعد رئيس الجامعة.
+  </p>
+</section>
 </body>
 </html>
