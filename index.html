@@ -547,33 +547,21 @@
 
     loadAllSheets();
   </script>
-<section id="academic-contact-tabs" dir="rtl" style="max-width:900px;margin:24px auto 36px;padding:20px;border:2px solid #D4AF37;border-radius:16px;background:#2B1040;color:#FDF2F5;font-family:'Cairo',Tahoma,Arial,sans-serif;box-shadow:0 10px 24px rgba(29,10,46,0.18);">
-  <div id="act-tabs-bar" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-    <button type="button" data-act-tab="ctab-email" style="padding:9px 16px;border:1px solid #D4AF37;border-radius:10px;background:#D4AF37;color:#1D0A2E;font-weight:700;cursor:pointer;">البريد الجامعي</button>
-    <button type="button" data-act-tab="ctab-scholar" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">Google Scholar</button>
-    <button type="button" data-act-tab="ctab-orcid" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">ORCID</button>
-    <button type="button" data-act-tab="ctab-rg" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">ResearchGate</button>
-    <button type="button" data-act-tab="ctab-fb" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">Facebook</button>
+<section id="academic-contact-links" dir="rtl" style="max-width:900px;margin:24px auto 36px;padding:20px;border:2px solid #D4AF37;border-radius:16px;background:#2B1040;color:#FDF2F5;font-family:'Cairo',Tahoma,Arial,sans-serif;box-shadow:0 10px 24px rgba(29,10,46,0.18);">
+  <div style="font-weight:700;font-size:17px;color:#F3E5AB;margin-bottom:14px;">التواصل والملفات الأكاديمية</div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <a href="mailto:ghsswn.nasser@shu.edu.iq" style="padding:10px 16px;border-radius:10px;background:#D4AF37;color:#1D0A2E;font-weight:700;text-decoration:none;">البريد الجامعي</a>
+    <a href="https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border-radius:10px;background:#4A2368;color:#FDF2F5;border:1px solid #E8B4C4;font-weight:700;text-decoration:none;">Google Scholar</a>
+    <a href="https://orcid.org/0009-0007-1784-8410" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border-radius:10px;background:#4A2368;color:#FDF2F5;border:1px solid #E8B4C4;font-weight:700;text-decoration:none;">ORCID</a>
+    <a href="https://www.researchgate.net/profile/Ghusoon-Halim?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border-radius:10px;background:#4A2368;color:#FDF2F5;border:1px solid #E8B4C4;font-weight:700;text-decoration:none;">ResearchGate</a>
+    <a href="https://www.facebook.com/share/1Cu7k2N1Ls/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="padding:10px 16px;border-radius:10px;background:#4A2368;color:#FDF2F5;border:1px solid #E8B4C4;font-weight:700;text-decoration:none;">Facebook</a>
   </div>
 
-  <div id="ctab-email" data-act-panel style="display:flex;padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-    <a href="mailto:ghsswn.nasser@shu.edu.iq" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">ghsswn.nasser@shu.edu.iq</a>
-    <button type="button" data-act-copy="ghsswn.nasser@shu.edu.iq" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ</button>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:#FDF2F5;color:#251335;">
+    <span style="font-weight:700;word-break:break-all;">ghsswn.nasser@shu.edu.iq</span>
+    <button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('ghsswn.nasser@shu.edu.iq'); this.textContent='تم النسخ';" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ البريد</button>
   </div>
-
-  <div id="ctab-scholar" data-act-panel style="display:none;padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-    <a href="https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ" target="_blank" rel="noopener noreferrer" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">فتح ملف Google Scholar</a>
-    <button type="button" data-act-copy="https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ</button>
-  </div>
-
-  <div id="ctab-orcid" data-act-panel style="display:none;padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-    <a href="https://orcid.org/0009-0007-1784-8410" target="_blank" rel="noopener noreferrer" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">فتح ملف ORCID (0009-0007-1784-8410)</a>
-    <button type="button" data-act-copy="https://orcid.org/0009-0007-1784-8410" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ</button>
-  </div>
-
-  <div id="ctab-rg" data-act-panel style="display:none;padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-    <a href="https://www.researchgate.net/profile/Ghusoon-Halim?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">فتح ملف ResearchGate</a>
-    <button type="button" data-act-copy="https://www.researchgate.net/profile/Ghusoon-Halim?ev=hdr_xprf" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ</button>
-  </div>
+</section>
 </body>
 </html>
