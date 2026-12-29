@@ -548,31 +548,106 @@
     loadAllSheets();
   </script>
 <section id="academic-contact-tabs" dir="rtl" style="max-width:900px;margin:24px auto 36px;padding:20px;border:2px solid #D4AF37;border-radius:16px;background:#2B1040;color:#FDF2F5;font-family:'Cairo',Tahoma,Arial,sans-serif;box-shadow:0 10px 24px rgba(29,10,46,0.18);">
+  <style>
+    #academic-contact-tabs .act-tab {
+      padding:9px 16px;
+      border:1px solid #E8B4C4;
+      border-radius:10px;
+      background:#4A2368;
+      color:#FDF2F5;
+      font-weight:700;
+      cursor:pointer;
+    }
+    #academic-contact-tabs .act-tab.is-active {
+      background:#D4AF37;
+      color:#1D0A2E;
+      border-color:#D4AF37;
+    }
+    #academic-contact-tabs .ctab-panel {
+      display:none;
+      padding:14px 16px;
+      border-radius:12px;
+      background:#FDF2F5;
+      color:#251335;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    #academic-contact-tabs .ctab-panel.is-active {
+      display:flex;
+    }
+    #academic-contact-tabs .ctab-panel a {
+      color:#2B1040;
+      font-weight:700;
+      text-decoration:none;
+      word-break:break-all;
+    }
+    #academic-contact-tabs .ctab-copy {
+      padding:6px 12px;
+      border:none;
+      border-radius:8px;
+      background:#2B1040;
+      color:#F3E5AB;
+      cursor:pointer;
+    }
+  </style>
+
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-    <button type="button" class="act-tab" onclick="switchContactTab('email',this)" style="padding:9px 16px;border:1px solid #D4AF37;border-radius:10px;background:#D4AF37;color:#1D0A2E;font-weight:700;cursor:pointer;">البريد الجامعي</button>
-    <button type="button" class="act-tab" onclick="switchContactTab('scholar',this)" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">Google Scholar</button>
-    <button type="button" class="act-tab" onclick="switchContactTab('orcid',this)" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">ORCID</button>
-    <button type="button" class="act-tab" onclick="switchContactTab('rg',this)" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">ResearchGate</button>
-    <button type="button" class="act-tab" onclick="switchContactTab('fb',this)" style="padding:9px 16px;border:1px solid #E8B4C4;border-radius:10px;background:#4A2368;color:#FDF2F5;font-weight:700;cursor:pointer;">Facebook</button>
+    <button type="button" class="act-tab is-active" data-target="ctab-email">البريد الجامعي</button>
+    <button type="button" class="act-tab" data-target="ctab-scholar">Google Scholar</button>
+    <button type="button" class="act-tab" data-target="ctab-orcid">ORCID</button>
+    <button type="button" class="act-tab" data-target="ctab-rg">ResearchGate</button>
+    <button type="button" class="act-tab" data-target="ctab-fb">Facebook</button>
   </div>
 
-  <div id="ctab-email" class="ctab-panel" style="padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-    <a href="mailto:ghsswn.nasser@shu.edu.iq" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">ghsswn.nasser@shu.edu.iq</a>
-    <button type="button" onclick="copyContactValue('ghsswn.nasser@shu.edu.iq',this)" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ</button>
+  <div id="ctab-email" class="ctab-panel is-active">
+    <a href="mailto:ghsswn.nasser@shu.edu.iq">ghsswn.nasser@shu.edu.iq</a>
+    <button type="button" class="ctab-copy" data-copy="ghsswn.nasser@shu.edu.iq">نسخ</button>
   </div>
 
-  <div id="ctab-scholar" class="ctab-panel" style="padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-    <a href="https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ" target="_blank" rel="noopener noreferrer" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">فتح ملف Google Scholar</a>
-    <button type="button" onclick="copyContactValue('https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ',this)" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ</button>
+  <div id="ctab-scholar" class="ctab-panel">
+    <a href="https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ" target="_blank" rel="noopener noreferrer">فتح ملف Google Scholar</a>
+    <button type="button" class="ctab-copy" data-copy="https://scholar.google.com/citations?hl=ar&user=Jx3CW3UAAAAJ">نسخ</button>
   </div>
 
-  <div id="ctab-orcid" class="ctab-panel" style="padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-    <a href="https://orcid.org/0009-0007-1784-8410" target="_blank" rel="noopener noreferrer" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">فتح ملف ORCID (0009-0007-1784-8410)</a>
-    <button type="button" onclick="copyContactValue('https://orcid.org/0009-0007-1784-8410',this)" style="padding:6px 12px;border:none;border-radius:8px;background:#2B1040;color:#F3E5AB;cursor:pointer;">نسخ</button>
+  <div id="ctab-orcid" class="ctab-panel">
+    <a href="https://orcid.org/0009-0007-1784-8410" target="_blank" rel="noopener noreferrer">فتح ملف ORCID (0009-0007-1784-8410)</a>
+    <button type="button" class="ctab-copy" data-copy="https://orcid.org/0009-0007-1784-8410">نسخ</button>
   </div>
 
-  <div id="ctab-rg" class="ctab-panel" style="padding:14px 16px;border-radius:12px;background:#FDF2F5;color:#251335;display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-    <a href="https://www.researchgate.net/profile/Ghusoon-Halim?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" style="color:#2B1040;font-weight:700;text-decoration:none;word-break:break-all;">فتح ملف ResearchGate</a>
-    <button type="button" onclick="copyContactValue('https://www.researchgate.
+  <div id="ctab-rg" class="ctab-panel">
+    <a href="https://www.researchgate.net/profile/Ghusoon-Halim?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">فتح ملف ResearchGate</a>
+    <button type="button" class="ctab-copy" data-copy="https://www.researchgate.net/profile/Ghusoon-Halim?ev=hdr_xprf">نسخ</button>
+  </div>
+
+  <div id="ctab-fb" class="ctab-panel">
+    <a href="https://www.facebook.com/share/1Cu7k2N1Ls/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">فتح صفحة Facebook</a>
+    <button type="button" class="ctab-copy" data-copy="https://www.facebook.com/share/1Cu7k2N1Ls/?mibextid=wwXIfr">نسخ</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('academic-contact-tabs');
+  if (!root) return;
+
+  var tabs = root.querySelectorAll('.act-tab');
+  var panels = root.querySelectorAll('.ctab-panel');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var targetId = tab.getAttribute('data-target');
+      tabs.forEach(function (t) { t.classList.remove('is-active'); });
+      panels.forEach(function (p) { p.classList.remove('is-active'); });
+
+      tab.classList.add('is-active');
+      var panel = document.getElementById(targetId);
+      if (panel) panel.classList.add('is-active');
+    });
+  });
+
+  root.querySelectorAll('.ctab-copy').forEach(function (btn) {
+    btn.
 </body>
 </html>
